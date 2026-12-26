@@ -4,8 +4,8 @@ import math
 H_nach = 34.68
 H_kon = 43.08
 
-D = [174.62, 172.24, 143.11, 147.55, 134.41, 73.81]
-kolvo = len(D) + 1
+D = [174.62, 172.24, 1430000.11, 147.55, 134.41, 73.81]
+kolvo_t = len(D) + 1
 
 # (градусы, минуты)
 KL_pr = [(1, 4), (0, -6), (1, 59), (-1, -14), (3, 4), (0, 53)]
@@ -45,13 +45,17 @@ for k in range(6):
 sum_d = sum(D)
 sum_h = sum(h_sred)
 f_h = round(sum_h - (H_kon - H_nach), 2)
-f_dop = round(sum_d / (2500 * math.sqrt(kolvo)), 2)
+f_dop = round(sum_d / (2500 * math.sqrt(kolvo_t)), 2)
 
 print("\n2. Невязки:")
 print("Сумма длин:", sum_d, "м")
 print("Сумма превышений:", sum_h, "м")
 print("Фактическая невязка:", f_h, "м")
 print("Допустимая невязка: +-", f_dop, "м")
+if abs(f_h) <= f_dop:
+    print("\nНевязка в порядке")
+else:
+    print("\nНадо перемерить, невязка не в допустимом диапазоне")
 
 # 4. поправки
 popravki = [round(-f_h * (d / sum_d), 2) for d in D]
