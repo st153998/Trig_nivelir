@@ -72,7 +72,7 @@ for k in range(kolvo_st):
 H = [H_nach]
 print("\n4. Высоты точек:")
 print("Точка 1", ":", H[0], "м")
-ы
+
 for k in range(kolvo_st):
     H.append(round(H[k] + h_uravn[k], 2))
     print("Точка", k+2, ":", H[k+1], "м")
