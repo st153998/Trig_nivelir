@@ -5,7 +5,7 @@ H_nach = 34.68
 H_kon = 43.08
 
 D = [174.62, 172.24, 143.11, 147.55, 134.41, 73.81]
-kolvo_t = len(D) 
+kolvo_st = len(D) 
 
 # (градусы, минуты)
 KL_pr = [(1, 4), (0, -6), (1, 59), (-1, -14), (3, 4), (0, 53)]
@@ -23,7 +23,7 @@ L_obr = [2.47, 1.32, 2.99, 2.76, 1.33, 2.64]
 h_sred = []
 print("1. Промежуточные превышения:")
 
-for k in range(kolvo_t):
+for k in range(kolvo_st):
     # Углы наклона в радианах
     nu1 = math.radians(((KL_pr[k][0] + KL_pr[k][1]/60) - (KP_pr[k][0] + KP_pr[k][1]/60)) / 2)
     nu2 = math.radians(((KL_obr[k][0] + KL_obr[k][1]/60) - (KP_obr[k][0] + KP_obr[k][1]/60)) / 2)
@@ -45,7 +45,7 @@ for k in range(kolvo_t):
 sum_d = sum(D)
 sum_h = sum(h_sred)
 f_h = round(sum_h - (H_kon - H_nach), 2)
-f_dop = round(sum_d / (2500 * math.sqrt(kolvo_t)), 2)
+f_dop = round(sum_d / (2500 * math.sqrt(kolvo_st)), 2)
 
 print("\n2. Невязки:")
 print("Сумма длин:", sum_d, "м")
@@ -63,7 +63,7 @@ popravki[0] = round(popravki[0] + (-f_h - sum(popravki)), 2)
 
 h_uravn = []
 print("\n3. Поправки и уравненные превышения:")
-for k in range(kolvo_t):
+for k in range(kolvo_st):
     h_new = round(h_sred[k] + popravki[k], 2)
     h_uravn.append(h_new)
     print("Сторона", k+1, ": поправка =", popravki[k], "| h_уравн =", h_new)
@@ -72,7 +72,7 @@ for k in range(kolvo_t):
 H = [H_nach]
 print("\n4. Высоты точек:")
 print("Точка 1", ":", H[0], "м")
-
-for k in range(kolvo_t):
+ы
+for k in range(kolvo_st):
     H.append(round(H[k] + h_uravn[k], 2))
     print("Точка", k+2, ":", H[k+1], "м")
